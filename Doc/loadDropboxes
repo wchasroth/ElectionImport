@@ -1,0 +1,6 @@
+#!/bin/bash
+
+echo "source ../DropBoxes/s4dropboxes.sql" | my
+echo "source ../DropBoxes/s4van2drop.sql"  | my
+
+php importDropboxes.php ../DropBoxes/dropboxes.tsv >j 2>j2
