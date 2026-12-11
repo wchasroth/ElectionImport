@@ -1,0 +1,11 @@
+#!/bin/bash
+
+#---For root usage on a local PC:
+mysql -t -u root elections2 $@
+
+#---For 'normal' usage, e.g. on a server; 
+#   modify as needed
+user="elections"
+db="elections2"
+pw="elections2-db-password"
+mysql $@ -u $user -t --password="$pw" $db
