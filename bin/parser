@@ -67,7 +67,8 @@ for x in $@; do
       base=`basename $x .ph1.json`
       name=`basename $x`
       county=`echo $name | sed "s/-.*$//"`
-      phase03ParseJson.py $county <$x  >$base.ph3.tsv
+#     phase03ParseJson.py $county <$x  >$base.ph3.tsv
+      phase03ParseJson.php $county <$x  >$base.ph3.tsv
 
    elif [[ "$x" == *"state.ph1.csv"* ]]; then
       base=`basename $x .ph1.csv`
