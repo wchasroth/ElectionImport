@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace CharlesRothDotNet\ElectionImport;
 
+ini_set('display_errors', 'stderr');
+error_reporting(E_ALL);
+
+
 use CharlesRothDotNet\Alfred\Csv;
 use CharlesRothDotNet\Alfred\SqlFields;
 use CharlesRothDotNet\Alfred\Str;

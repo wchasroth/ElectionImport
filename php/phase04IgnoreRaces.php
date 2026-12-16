@@ -9,6 +9,9 @@ use CharlesRothDotNet\Alfred\Str;
 
 require "vendor/autoload.php";
 
+ini_set('display_errors', 'stderr');
+error_reporting(E_ALL);
+
 $includeZeroVotes = $argc > 1 &&  $argv[1] == "-v";
 $rows = Csv::loadTrimmed(STDIN, "\t");
 
@@ -17,7 +20,8 @@ foreach ($rows as $row) {
    if (isIgnorableRace($row[Column::REGION]))  continue;  // really full title
 
    if (! array_key_exists(Column::VOTES_C, $row)) {
-      $votes = $row[Column::PARTY];
+      $votes = $row[Column::PARTY] ?? 'err';
+      if ($votes === 'err') fwrite(STDERR, "Error in phase 4, line: " . Str::join($row, "\t") . "\n");
       if (intval($votes) > 0) {
          $row[Column::PARTY] = "";
          $row[Column::VOTES_C] = $votes;
