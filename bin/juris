@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if test "x$2" = "x"; then
+   echo "Usage juris county# name" >&2
+   exit
+fi
+
+echo "SELECT id, name, simplename FROM s4jurisdictions WHERE county_id=$1 AND simplename LIKE \"%$2%\"" | my

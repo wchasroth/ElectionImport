@@ -1,0 +1,38 @@
+#!/bin/bash
+
+year="2026"
+
+if test ! -d 01-alcona; then
+   echo "Must be in COUNTIES directory." >&2
+   exit
+fi
+
+for x in [0-9][0-9]*; do
+
+   if test -d $x; then
+      cd $x
+      if   test -s *2026*.ph2.tab; then
+         echo $x   *2026*.ph2.tab
+         parser    *2026*.ph2.tab  2>error
+
+      elif test -s *2026*.ph1.csv; then
+         echo $x   *2026*.ph1.csv
+         parser    *2026*.ph1.csv  2>error
+
+      elif test -s *2026*.ph1.json; then
+         echo $x   *2026*.ph1.json
+         parser    *2026*.ph1.json 2>error
+
+      else
+         echo nothing found in $x
+      fi
+
+      if test -f error; then
+         if test ! -s error; then
+            rm error
+         fi
+      fi
+
+      cd ..
+   fi
+done

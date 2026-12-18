@@ -52,6 +52,12 @@ class PartialTermTest extends TestCase {
    }
 
    #[Test]
+   public function shouldHandleRecallAsPartialTerm_withNoDate() {
+      $partial = new PartialTerm("Treasurer Recall Kawkawlin Township");
+      self::assertHas($partial, 1, 0, "Treasurer Kawkawlin Township");
+   }
+
+   #[Test]
    public function shouldHandlePartialTermEnding2026() {
       $partial = new PartialTerm("City of Omer Council Member Partial Term Ending 12/31/2026");
       self::assertHas($partial, 1, 2026, "city of omer council member");

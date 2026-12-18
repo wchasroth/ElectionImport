@@ -83,6 +83,7 @@ function isIgnorableRace(string $title): bool {
       "smith-kimball",  // community center, not doing these now.
       "intermediate",  "isd", // intermediate school districts, not doing these now, but will need to eventually.
       "metropolitan district commissioner",  // weird fire district case, don't know how to handle it.
+      "metro water district",
       // TODO: look into intermediate school district stuff like this.  Ignore for now
       "ignore",  // For specific cases where it was easier to hand-edit in "ignore" in a field
       "midland esa", "esa isd", "northwest education services"

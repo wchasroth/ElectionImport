@@ -108,5 +108,5 @@ for x in $@; do
    fi
 
    phase08TermLenFinder.php <$base.ph7.tsv >/tmp/j8
-   cp /tmp/j8 $base.ph8.tsv
+   cp /tmp/j8 $base.ph8.tab
 done
