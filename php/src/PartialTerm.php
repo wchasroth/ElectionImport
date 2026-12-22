@@ -46,10 +46,12 @@ class PartialTerm {
       $title = Str::replaceFirst($title, "(partial term)", " partial term ");
 
       // Treat a recall election as a form of a partial term election.
+      $title = " $title ";
       if (Str::contains($title, " recall ")) {
          $title = Str::replaceFirst($title, " recall ", " ");
          $title = "$title partial term";
       }
+      $title = trim($title);
 
       //---Spelling corrections
       $title = Str::replaceFirst($title, " fulll ", " full ");  // may need to abstract spelling corrections here.
