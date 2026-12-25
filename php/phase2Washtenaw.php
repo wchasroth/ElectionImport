@@ -1,3 +1,4 @@
+#!/usr/bin/env php
 <?php
 declare(strict_types=1);
 
@@ -10,8 +11,8 @@ use DOMElement;
 
 require "vendor/autoload.php";
 
-if ($argv < 3) {
-   fwrite(STDERR, "Usage: php phase3Washtenaw.php yyyy-mm-dd county#\n");
+if ($argc < 3) {
+   fwrite(STDERR, "Usage: php phase2Washtenaw.php yyyy-mm-dd county# <washtenaw.html\n");
    exit();
 }
 //$text = FileUtils::loadFileNamedOnCommandLine($argv, 3, "Usage: php phase3Washtenaw.php yyyy-mm-dd county# filename.html");
@@ -20,8 +21,7 @@ $electionDate = $argv[1];
 $countyCode   = $argv[2];
 
 $year = intval($electionDate);
-#$electionsBaseUrl = "https://electionresults.ewashtenaw.org/electionreporting/nov$year";
-$electionsBaseUrl = "https://electionresults.ewashtenaw.org/electionreporting/aug2026";
+$electionsBaseUrl = "https://electionresults.ewashtenaw.org/electionreporting/nov$year";
 
 $doc = new DOMDocument();
 @$doc->loadHTML($text);  // @ disables warnings

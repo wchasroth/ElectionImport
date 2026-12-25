@@ -51,7 +51,7 @@ function isIgnorableRace(string $title): bool {
    static $ignorableRaces = [
       "election summary", "straight party",
       "president/vice", "president / vice", "president and vice",
-      "us senator", "united states",
+      "us senator", "us senate", "united states",
       "representative in", "rep in congress", "us rep", "congress", "rep in cong",
       "governor", "secretary of state", "attorney general",
       "state senator", "state senate",

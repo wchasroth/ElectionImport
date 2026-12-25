@@ -52,9 +52,9 @@ for x in $@; do
 
    elif [[ "$x" == *"clarity.ph1.csv"* ]]; then
       base=`basename $x .ph1.csv`
-      grep -v Delegate  $x               | \
-         grep -v ',"REP '                | \
-         grep -v "Unassigned write-ins"  | \
+      grep -v Delegate  $x   2>/dev/null | \
+         grep -v ',"REP '    2>/dev/null | \
+         grep -v "Unassigned write-ins" 2>/dev/null  | \
          sed 's/,"DEM /,"/'              | \
          sed 's/,"NP- /,"/'              | \
          phase03Clarity.php  $electionDate $countyNum >$base.ph3.tsv 
@@ -89,11 +89,11 @@ for x in $@; do
    fi
 
    if test "$state" = "n"; then
-      phase04IgnoreRaces.php  <$base.ph3.tsv | \
-         grep -v    Delegate          | \
-         grep -v    "(REP)"           | \
-         grep -v -i "Write-in"        | \
-         grep -v    $'\tREP '         | \
+      phase04IgnoreRaces.php  <$base.ph3.tsv     | \
+         grep -v    Delegate   2>/dev/null       | \
+         grep -v    "(REP)"    2>/dev/null       | \
+         grep -v -i "Write-in" 2>/dev/null       | \
+         grep -v    $'\tREP '  2>/dev/null       | \
          sed "s/\tDEM /\t/"  >/tmp/j4
       cp /tmp/j4 $base.ph4.tsv
    
