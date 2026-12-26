@@ -1,0 +1,32 @@
+#!/bin/bash
+#
+#---v4november.  Import the complete set of November general election *.ph8.tab files into
+#                the v4elections table.
+
+if test "x$1" = "x"; then
+   echo "Usage: v4november yyyy" >&2
+   exit
+fi
+
+#---Must be run from the COUNTIES directory
+if test ! -d 01-alcona; then
+   echo "Must be run from the COUNTIES directory." >&2
+   exit
+fi
+
+for x in *; do
+   if test -d $x; then
+      cd $x
+      rm -f y*
+      for f in *$1*.ph8.tab; do
+         if test -f $f; then
+            echo $f
+            phase09db.php <$f 2>y.$f
+            if [[ -f "y.$f" && ! -s "y.$f" ]]; then
+               rm -f  y.$f
+            fi
+         fi
+      done
+      cd ..
+   fi
+done
