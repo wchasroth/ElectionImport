@@ -70,7 +70,7 @@ for x in $@; do
 #     phase03ParseJson.py $county <$x  >$base.ph3.tsv
       phase03ParseJson.php $county <$x  >$base.ph3.tsv
 
-   elif [[ "$x" == *"state.ph1.csv"* ]]; then
+   elif [[ "$x" == *"state.ph1.tab"* ]]; then
       base=`basename $x .ph1.csv`
       parseStateResultsTsv.php <$x >$base.ph7.tsv   # Note phase SEVEN!
       state="y"
